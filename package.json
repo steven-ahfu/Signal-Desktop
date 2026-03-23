@@ -44,6 +44,7 @@
     "prepare-adhoc-version": "node scripts/prepare_tagged_version.js adhoc",
     "prepare-staging-build": "node scripts/prepare_staging_build.js",
     "prepare-linux-build": "node scripts/prepare_linux_build.js",
+    "signing:generate-self-signed-windows-cert": "powershell -ExecutionPolicy Bypass -File ./scripts/generate-self-signed-windows-cert.ps1",
     "test": "run-s test-node test-electron test-lint-intl test-eslint",
     "test-electron": "node ts/scripts/test-electron.node.js",
     "test-release": "node ts/scripts/test-release.node.js",

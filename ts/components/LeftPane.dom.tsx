@@ -87,8 +87,6 @@ export type PropsType = {
   hasNetworkDialog: boolean;
   hasPendingUpdate: boolean;
   hasRelinkDialog: boolean;
-  hasUpdateDialog: boolean;
-  isUpdateDownloaded: boolean;
   isOnline: boolean;
   unsupportedOSDialogType: 'error' | 'warning' | undefined;
   usernameCorrupted: boolean;
@@ -200,9 +198,6 @@ export type PropsType = {
   renderRelinkDialog: (
     _: Readonly<{ containerWidthBreakpoint: WidthBreakpoint }>
   ) => React.JSX.Element;
-  renderUpdateDialog: (
-    _: Readonly<{ containerWidthBreakpoint: WidthBreakpoint }>
-  ) => React.JSX.Element;
   renderCaptchaDialog: (props: { onSkip(): void }) => React.JSX.Element;
   renderCrashReportDialog: () => React.JSX.Element;
   renderExpiredBuildDialog: (
@@ -242,13 +237,11 @@ export function LeftPane({
   hasNetworkDialog,
   hasPendingUpdate,
   hasRelinkDialog,
-  hasUpdateDialog,
   i18n,
   lookupConversationWithoutServiceId,
   isMacOS,
   isNotificationProfileActive,
   isOnline,
-  isUpdateDownloaded,
   modeSpecificProps,
   navTabsCollapsed,
   onChatFoldersOpenSettings,
@@ -270,7 +263,6 @@ export function LeftPane({
   renderNotificationProfilesMenu,
   renderUnsupportedOSDialog,
   renderRelinkDialog,
-  renderUpdateDialog,
   renderToastManager,
   resumeBackupMediaDownload,
   saveAlerts,
@@ -672,12 +664,6 @@ export function LeftPane({
     maybeYellowDialog = maybeServerAlert;
   }
 
-  // Update dialog
-  let maybeUpdateDialog: React.JSX.Element | undefined;
-  if (hasUpdateDialog && (!hasNetworkDialog || isUpdateDownloaded)) {
-    maybeUpdateDialog = renderUpdateDialog(commonDialogProps);
-  }
-
   // Red dialogs
   let maybeRedDialog: React.JSX.Element | undefined;
   if (unsupportedOSDialogType === 'error') {
@@ -693,15 +679,10 @@ export function LeftPane({
 
   if (maybeRedDialog) {
     dialogs.push({ key: 'red', dialog: maybeRedDialog });
-    if (maybeUpdateDialog) {
-      dialogs.push({ key: 'update', dialog: maybeUpdateDialog });
-    } else if (maybeYellowDialog) {
+    if (maybeYellowDialog) {
       dialogs.push({ key: 'yellow', dialog: maybeYellowDialog });
     }
   } else {
-    if (maybeUpdateDialog) {
-      dialogs.push({ key: 'update', dialog: maybeUpdateDialog });
-    }
     if (maybeYellowDialog) {
       dialogs.push({ key: 'yellow', dialog: maybeYellowDialog });
     }

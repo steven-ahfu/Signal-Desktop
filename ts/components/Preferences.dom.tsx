@@ -603,13 +603,6 @@ export function Preferences({
     setSettingsLocation({ page: SettingsPage.General });
   }
 
-  let maybeUpdateDialog: React.JSX.Element | undefined;
-  if (shouldShowUpdateDialog) {
-    maybeUpdateDialog = renderUpdateDialog({
-      containerWidthBreakpoint: WidthBreakpoint.Wide,
-    });
-  }
-
   const onZoomSelectChange = useCallback(
     (value: string) => {
       const number = parseFloat(value);
@@ -883,6 +876,15 @@ export function Preferences({
               name="autoDownloadUpdate"
               onChange={onAutoDownloadUpdateChange}
             />
+            {shouldShowUpdateDialog ? (
+              <div className="Preferences__dialog-container">
+                <div className="module-left-pane__dialogs">
+                  {renderUpdateDialog({
+                    containerWidthBreakpoint: WidthBreakpoint.Wide,
+                  })}
+                </div>
+              </div>
+            ) : null}
           </SettingsRow>
         )}
       </>
@@ -2372,13 +2374,6 @@ export function Preferences({
           renderToastManager={renderToastManager}
         >
           <div className="Preferences__page-selector">
-            {maybeUpdateDialog ? (
-              <div className="Preferences__dialog-container">
-                <div className="module-left-pane__dialogs">
-                  {maybeUpdateDialog}
-                </div>
-              </div>
-            ) : null}
             <div className="Preferences__scroll-area">
               <div
                 className={classNames({

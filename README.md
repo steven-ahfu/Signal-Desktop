@@ -25,6 +25,40 @@ Please use our community forum: https://community.signalusers.org/
 Please see [CONTRIBUTING.md](https://github.com/signalapp/Signal-Desktop/blob/main/CONTRIBUTING.md)
 for setup instructions and guidelines for new contributors. Don't forget to sign the [CLA](https://signal.org/cla/).
 
+## Windows Self-Signed Build
+
+If you are building the Windows app from a public clone, you can generate a local self-signed
+code-signing certificate and use it to build the installer yourself.
+
+This is intended for local use and testing. A self-signed installer is not publicly trusted by
+Windows, so users should expect trust warnings unless they also trust the local certificate.
+
+In PowerShell:
+
+```powershell
+pnpm run signing:generate-self-signed-windows-cert
+
+$cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert |
+  Where-Object Subject -eq "CN=Signal Desktop Dev" |
+  Select-Object -First 1
+
+$env:SIGN_CERT_SHA1 = $cert.Thumbprint
+$env:SIGNTOOL_PATH = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe'
+
+pnpm run build:release --win --x64
+```
+
+Build output:
+
+- `release/signal-desktop-win-x64-<version>.exe`
+- `release/win-unpacked/`
+
+Notes:
+
+- The generated certificate is stored in `Cert:\CurrentUser\My`
+- The helper script also exports a local `.pfx` for file-based signing if you prefer that workflow
+- Do not commit `.pfx` files, private keys, or any local signing secrets
+
 ## Contributing Funds
 
 You can donate to Signal development through the [Signal Technology Foundation](https://signal.org/donate), an independent 501c3 nonprofit.
