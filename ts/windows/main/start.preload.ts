@@ -33,10 +33,15 @@ import { benchmarkConversationOpen } from '../../CI/benchmarkConversationOpen.pr
 import { itemStorage } from '../../textsecure/Storage.preload.js';
 import { IMAGE_PNG } from '../../types/MIME.std.js';
 import { getSelectedConversationId } from '../../state/selectors/nav.std.js';
+import { setShouldBlockDangerousFileTransfers } from '../../util/isFileDangerous.std.js';
 
 const { has } = lodash;
 
 const log = createLogger('start');
+
+setShouldBlockDangerousFileTransfers(() =>
+  itemStorage.get('dangerous-file-transfer-blocking', true)
+);
 
 window.addEventListener('contextmenu', e => {
   const node = e.target as Element | null;

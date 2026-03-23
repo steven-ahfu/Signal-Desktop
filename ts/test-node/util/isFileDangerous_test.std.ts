@@ -3,9 +3,16 @@
 
 import { assert } from 'chai';
 
-import { isFileDangerous } from '../../util/isFileDangerous.std.js';
+import {
+  isFileDangerous,
+  setShouldBlockDangerousFileTransfers,
+} from '../../util/isFileDangerous.std.js';
 
 describe('isFileDangerous', () => {
+  afterEach(() => {
+    setShouldBlockDangerousFileTransfers(undefined);
+  });
+
   it('returns false for images', () => {
     assert.strictEqual(isFileDangerous('dog.gif'), false);
     assert.strictEqual(isFileDangerous('cat.jpg'), false);
@@ -16,13 +23,17 @@ describe('isFileDangerous', () => {
     assert.strictEqual(isFileDangerous('price_list.pdf'), false);
   });
 
-  it('returns true for executable files', () => {
+  it('returns true for executable files by default', () => {
     assert.strictEqual(isFileDangerous('run.exe'), true);
     assert.strictEqual(isFileDangerous('install.pif'), true);
   });
 
-  it('returns true for Microsoft settings files', () => {
+  it('returns true for Microsoft settings files by default', () => {
     assert.strictEqual(isFileDangerous('downl.SettingContent-ms'), true);
+  });
+
+  it('returns true for APK files by default', () => {
+    assert.strictEqual(isFileDangerous('signal.apk'), true);
   });
 
   it('returns false for non-dangerous files that end in "."', () => {
@@ -30,7 +41,7 @@ describe('isFileDangerous', () => {
     assert.strictEqual(isFileDangerous('resume.docx.'), false);
   });
 
-  it('returns true for dangerous files that end in "."', () => {
+  it('returns true for executable files that end in "." by default', () => {
     assert.strictEqual(isFileDangerous('run.exe.'), true);
     assert.strictEqual(isFileDangerous('install.pif.'), true);
   });
@@ -42,7 +53,7 @@ describe('isFileDangerous', () => {
     assert.strictEqual(isFileDangerous('resume.docx\t\n\n\n '), false);
   });
 
-  it('returns true for dangerous files that end in whitespace', () => {
+  it('returns true for executable files that end in whitespace by default', () => {
     assert.strictEqual(isFileDangerous('run.exe '), true);
     assert.strictEqual(isFileDangerous('install.pif   '), true);
     assert.strictEqual(isFileDangerous('install.pif\t\n '), true);
@@ -59,7 +70,15 @@ describe('isFileDangerous', () => {
     assert.strictEqual(isFileDangerous('run_exe'), false);
   });
 
-  it('returns true for upper-case EXE', () => {
+  it('returns true for upper-case EXE by default', () => {
     assert.strictEqual(isFileDangerous('run.EXE'), true);
+  });
+
+  it('returns false for dangerous files when blocking is disabled', () => {
+    setShouldBlockDangerousFileTransfers(() => false);
+
+    assert.strictEqual(isFileDangerous('run.exe'), false);
+    assert.strictEqual(isFileDangerous('signal.apk'), false);
+    assert.strictEqual(isFileDangerous('downl.SettingContent-ms'), false);
   });
 });

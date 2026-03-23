@@ -648,6 +648,10 @@ export function SmartPreferences(): React.JSX.Element | null {
     'call-system-notification',
     true
   );
+  const [
+    hasDangerousFileTransfersBlocked,
+    onDangerousFileTransfersBlockedChange,
+  ] = createItemsAccess('dangerous-file-transfer-blocking', true);
   const [hasIncomingCallNotifications, onIncomingCallNotificationsChange] =
     createItemsAccess('incoming-call-notification', true);
   const [hasCallRingtoneNotification, onCallRingtoneNotificationChange] =
@@ -851,6 +855,7 @@ export function SmartPreferences(): React.JSX.Element | null {
           hasCallNotifications={hasCallNotifications}
           hasCallRingtoneNotification={hasCallRingtoneNotification}
           hasContentProtection={hasContentProtection}
+          hasDangerousFileTransfersBlocked={hasDangerousFileTransfersBlocked}
           hasCountMutedConversations={hasCountMutedConversations}
           hasFailedStorySends={hasFailedStorySends}
           hasHideMenuBar={hasHideMenuBar}
@@ -904,6 +909,9 @@ export function SmartPreferences(): React.JSX.Element | null {
           onCallNotificationsChange={onCallNotificationsChange}
           onCallRingtoneNotificationChange={onCallRingtoneNotificationChange}
           onContentProtectionChange={onContentProtectionChange}
+          onDangerousFileTransfersBlockedChange={
+            onDangerousFileTransfersBlockedChange
+          }
           onCountMutedConversationsChange={onCountMutedConversationsChange}
           onEmojiSkinToneDefaultChange={onEmojiSkinToneDefaultChange}
           onHasKeyTransparencyDisabledChanged={
