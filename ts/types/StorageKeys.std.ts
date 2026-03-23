@@ -68,6 +68,7 @@ export type StorageAccessType = {
   'blocked-uuids': ReadonlyArray<ServiceIdString>;
   'call-ringtone-notification': boolean;
   'call-system-notification': boolean;
+  'dangerous-file-transfer-blocking': boolean;
   lastCallQualitySurveyTime: number;
   lastCallQualityFailureSurveyTime: number;
   cqsTestMode: boolean;
@@ -333,6 +334,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'call-ringtone-notification',
   'call-system-notification',
   'customColors',
+  'dangerous-file-transfer-blocking',
   'defaultConversationColor',
   'existingOnboardingStoryMessageIds',
   'hasCompletedSafetyNumberOnboarding',

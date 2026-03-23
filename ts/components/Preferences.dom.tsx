@@ -141,6 +141,7 @@ export type PropsDataType = {
   hasCallNotifications: boolean;
   hasCallRingtoneNotification: boolean;
   hasContentProtection: boolean | undefined;
+  hasDangerousFileTransfersBlocked: boolean;
   hasCountMutedConversations: boolean;
   hasHideMenuBar?: boolean;
   hasIncomingCallNotifications: boolean;
@@ -323,6 +324,7 @@ type PropsFunctionType = {
   onCallNotificationsChange: CheckboxChangeHandlerType;
   onCallRingtoneNotificationChange: CheckboxChangeHandlerType;
   onContentProtectionChange: CheckboxChangeHandlerType;
+  onDangerousFileTransfersBlockedChange: CheckboxChangeHandlerType;
   onCountMutedConversationsChange: CheckboxChangeHandlerType;
   onEmojiSkinToneDefaultChange: (emojiSkinTone: Emoji.SkinTone) => void;
   onHasKeyTransparencyDisabledChanged: SelectChangeHandlerType<boolean>;
@@ -451,6 +453,7 @@ export function Preferences({
   hasCallNotifications,
   hasCallRingtoneNotification,
   hasContentProtection,
+  hasDangerousFileTransfersBlocked,
   hasCountMutedConversations,
   hasFailedStorySends,
   hasHideMenuBar,
@@ -504,6 +507,7 @@ export function Preferences({
   onCallNotificationsChange,
   onCallRingtoneNotificationChange,
   onContentProtectionChange,
+  onDangerousFileTransfersBlockedChange,
   onCountMutedConversationsChange,
   onEmojiSkinToneDefaultChange,
   onHasKeyTransparencyDisabledChanged,
@@ -1832,8 +1836,8 @@ export function Preferences({
             </div>
           </FlowingControl>
         </SettingsRow>
-        {isContentProtectionSupported && (
-          <SettingsRow title={i18n('icu:Preferences__Privacy__Application')}>
+        <SettingsRow title={i18n('icu:Preferences__Privacy__Application')}>
+          {isContentProtectionSupported && (
             <Checkbox
               checked={hasContentProtection}
               disabled={hasContentProtection === undefined}
@@ -1845,8 +1849,18 @@ export function Preferences({
               name="contentProtection"
               onChange={handleContentProtectionChange}
             />
-          </SettingsRow>
-        )}
+          )}
+          <Checkbox
+            checked={hasDangerousFileTransfersBlocked}
+            description={i18n(
+              'icu:Preferences__dangerous-file-transfers--description'
+            )}
+            label={i18n('icu:Preferences__dangerous-file-transfers--label')}
+            moduleClassName="Preferences__checkbox"
+            name="dangerousFileTransfersBlocked"
+            onChange={onDangerousFileTransfersBlockedChange}
+          />
+        </SettingsRow>
         {confirmContentProtection ? (
           <AxoConfirmDialog.Root
             open={confirmContentProtection}

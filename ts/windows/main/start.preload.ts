@@ -29,9 +29,17 @@ import { Environment, getEnvironment } from '../../environment.std.ts';
 import { isProduction } from '../../util/version.std.ts';
 import { benchmarkConversationOpen } from '../../CI/benchmarkConversationOpen.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { IMAGE_PNG } from '../../types/MIME.std.ts';
 import { getSelectedConversationId } from '../../state/selectors/nav.std.ts';
+import { setShouldBlockDangerousFileTransfers } from '../../util/isFileDangerous.std.ts';
+
+const { has } = lodash;
 
 const log = createLogger('start');
+
+setShouldBlockDangerousFileTransfers(() =>
+  itemStorage.get('dangerous-file-transfer-blocking', true)
+);
 
 window.addEventListener('contextmenu', e => {
   const node = e.target as Element | null;

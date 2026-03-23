@@ -8812,6 +8812,14 @@
     "messageformat": "Prevent screenshots of Signal on this computer for added privacy.",
     "description": "Description of checkbox in Settings > Privacy > Application"
   },
+  "icu:Preferences__dangerous-file-transfers--label": {
+    "messageformat": "Block dangerous file transfers",
+    "description": "Label of checkbox in Settings > Privacy > Application"
+  },
+  "icu:Preferences__dangerous-file-transfers--description": {
+    "messageformat": "Block sending and saving file types commonly used to deliver malware, such as APK and EXE files.",
+    "description": "Description of checkbox in Settings > Privacy > Application"
+  },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "Disable screen security?",
     "description": "Title of confirm disabling screen security modal in Settings > Privacy > Application"
